@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+
+<body>
+<h2>Workout Input</h2>
+
+<input id="ex" placeholder="exercise"><br>
+<input id="w" placeholder="weight"><br>
+<input id="r1" placeholder="reps1"><br>
+<input id="r2" placeholder="reps2"><br>
+<input id="r3" placeholder="reps3"><br>
+
+<button onclick="save()">Save</button>
+
+<script>
+const supabase = supabase.createClient(
+  "YOUR_URL",
+  "YOUR_ANON_KEY"
+);
+
+async function save() {
+  await supabase
+    .from("workout")
+    .insert([{
+      date: new Date(),
+      exercise: ex.value,
+      weight: w.value,
+      reps1: r1.value,
+      reps2: r2.value,
+      reps3: r3.value
+    }])
+  alert("saved")
+}
+</script>
+
+</body>
+</html>
